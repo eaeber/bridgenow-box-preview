@@ -31,7 +31,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <body>
 <main>
   <h1>BRIDGENOW-Box</h1>
-  <p class="sub">Gehäuse-Prototyp v0.3 · ziehen zum Drehen, scrollen zum Zoomen</p>
+  <p class="sub">Gehäuse-Prototyp v0.4 · ziehen zum Drehen, scrollen zum Zoomen</p>
   <div id="stage"><div id="load">3D-Modell wird geladen …</div></div>
   <div class="bar">
     <span id="led" class="bar"></span>
@@ -119,14 +119,14 @@ Promise.all(['gehaeuse','boden','innen'].map(load)).then(([shell,bottom,inner])=
   [shell,bottom,inner].forEach(g=>{root.add(g);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=o.material.clone();o.material.roughness=0.6;o.material.metalness=0.05}})});
   shell.traverse(o=>{if(o.isMesh){o.material.roughness=0.78;shellMats.push(o.material)}});
   root.traverse(o=>{if(!o.isMesh)return;const n=o.name||o.parent?.name||'';
-    if(/Lichtbogen|LED/.test(n)){o.castShadow=false;lightMats.push(o.material)}
+    if(/Lichtbogen/.test(n)||(/^LED/.test(n)&&!/Stick/.test(n))){o.castShadow=false;lightMats.push(o.material)}
     if(/Bodenplatte/.test(n))baseMats.push(o.material);
     if(/Kühlkörper|Ethernet|USB|HDMI/.test(n)){o.material.metalness=0.7;o.material.roughness=0.35}});
   const box=new THREE.Box3().setFromObject(root),c=new THREE.Vector3(),s=new THREE.Vector3();box.getCenter(c);box.getSize(s);
   root.position.set(-c.x,-box.min.y,-c.z);root.updateMatrixWorld(true);
   const top=new THREE.Box3().setFromObject(shell),inset=models.panel.inset/1000;
   logo=new THREE.Mesh(new THREE.PlaneGeometry(s.x-2*inset-0.01,s.z-2*inset-0.01),new THREE.MeshBasicMaterial({transparent:true}));
-  logo.rotation.x=-Math.PI/2;logo.position.set(0,top.max.y-models.panel.depth/1000+0.0002,0);scene.add(logo);
+  logo.rotation.x=-Math.PI/2;logo.position.set(0,top.max.y+0.0002,0);scene.add(logo);
   const arc=root.getObjectByName('Lichtbogen');
   if(arc){const b=new THREE.Box3().setFromObject(arc),a=new THREE.Vector3();b.getCenter(a);glow.position.set(b.min.x-0.004,0.0004,a.z);glow.scale.set(0.07,0.1,1)}
   applyFinish();
