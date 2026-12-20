@@ -112,7 +112,7 @@ function applyFinish(){
 }
 
 Promise.all(['gehaeuse','boden','innen'].map(load)).then(([shell,bottom,inner])=>{
-  Object.assign(groups,{shell,bottom,inner});inner.visible=false;
+  Object.assign(groups,{shell,bottom,inner});
   [shell,bottom,inner].forEach(g=>{root.add(g);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=o.material.clone();o.material.roughness=0.6;o.material.metalness=0.05}})});
   shell.traverse(o=>{if(o.isMesh){o.material.roughness=0.78;shellMats.push(o.material)}});
   root.traverse(o=>{if(!o.isMesh)return;const n=o.name||o.parent?.name||'';
@@ -137,7 +137,7 @@ choose('finish',i=>{finish=finishes[i];applyFinish()});
 document.getElementById('inside').addEventListener('click',e=>{
   const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);
   shellMats.forEach(m=>{m.transparent=on;m.opacity=on?0.16:1;m.depthWrite=!on});
-  if(logo)logo.visible=!on;if(groups.inner)groups.inner.visible=on;
+  if(logo)logo.visible=!on;
 });
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,col=new THREE.Color(),white=new THREE.Color(0xffffff);
