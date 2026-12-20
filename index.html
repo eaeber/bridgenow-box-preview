@@ -39,6 +39,9 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
     <span id="finish" class="bar"></span>
     <span class="sep" aria-hidden="true"></span>
     <button id="inside" aria-pressed="false">Innen zeigen</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button data-view="front" class="view">Vorne</button>
+    <button data-view="back" class="view">Hinten</button>
   </div>
   <p class="specs"><b>ca. 14 × 14 × 4 cm</b> · lautlos, ohne Lüfter · hinten nur Ethernet und Strom · Compute Module 5 im Innern</p>
 </main>
@@ -133,6 +136,8 @@ Promise.all(['gehaeuse','boden','innen'].map(load)).then(([shell,bottom,inner])=
 
 function choose(id,cb){document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.currentTarget.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(+b.dataset.i)})}
 choose('led',i=>{state=states[i]});
+const views={front:[-0.3,0.2,0.24],back:[0.3,0.16,-0.2]};
+document.querySelectorAll('.view').forEach(b=>b.addEventListener('click',()=>{camera.position.set(...views[b.dataset.view]);controls.target.set(0,0.012,0);controls.update()}));
 choose('finish',i=>{finish=finishes[i];applyFinish()});
 document.getElementById('inside').addEventListener('click',e=>{
   const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);
